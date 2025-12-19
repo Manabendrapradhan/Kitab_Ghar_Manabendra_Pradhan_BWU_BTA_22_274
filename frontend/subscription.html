@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription - Kitab Ghar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dark.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Kitab Ghar</a>
+        <div class="nav-links" id="nav-links"></div>
+    </nav>
+
+    <div class="container">
+        <div class="subscription-container" style="text-align: center;">
+            <h2>Your Subscription</h2>
+            <div id="sub-status" style="margin: 2rem 0; font-size: 1.2rem;">
+                Loading...
+            </div>
+
+            <hr>
+            <br>
+            <h3>Purchase Subscription</h3>
+            <p>Access unlimited books for just $9.99/month</p>
+            <br>
+            <button id="buy-btn" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">
+                Buy 30 Days Access
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        async function checkSubscription() {
+            try {
+                const res = await apiFetch('/subscription/status');
+                const data = await res.json();
+                const statusDiv = document.getElementById('sub-status');
+
+                if (data.active) {
+                    const date = new Date(data.expiresAt).toLocaleDateString();
+                    statusDiv.innerHTML = `<span style="color:green; font-weight:bold;">ACTIVE</span><br>Expires on: ${date}`;
+                } else {
+                    statusDiv.innerHTML = `<span style="color:red; font-weight:bold;">INACTIVE</span>`;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        document.getElementById('buy-btn').addEventListener('click', async () => {
+            if (!confirm('Confirm purchase for 30 days?')) return;
+
+            try {
+                const res = await apiFetch('/subscription/purchase', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ days: 30 })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('Purchase successful!');
+                    checkSubscription();
+                }
+            } catch (err) {
+                alert('Purchase failed.');
+            }
+        });
+
+        checkSubscription();
+    </script>
+</body>
+
+</html>

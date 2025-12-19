@@ -1,0 +1,16 @@
+[
+  {
+    "id": "38a0cb2c-b374-405f-8de8-1ff1e6f41133",
+    "username": "Manab@2025",
+    "password": "$2a$10$YJq9Unfm28xdAb8ebxcdRe1LdC0LbOqg7JxZPXjLLjvu8St6F27/a",
+    "role": "admin",
+    "createdAt": "2025-12-11T16:51:45.865Z"
+  },
+  {
+    "id": "b89f3247-64b1-4057-8ba1-45b227f31047",
+    "username": "Abhijit@2025",
+    "password": "$2a$10$GYDgkJVaoM9nh7nqwE1wwOuOJ/p4.6G7cuWtCAI9uxpkQpqjfNvW6",
+    "role": "user",
+    "createdAt": "2025-12-11T17:04:27.081Z"
+  }
+]

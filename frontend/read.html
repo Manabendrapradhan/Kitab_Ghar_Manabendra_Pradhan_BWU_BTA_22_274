@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Mode - Kitab Ghar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dark.css">
+    <style>
+        body {
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reader-container {
+            flex-grow: 1;
+            position: relative;
+            background: #333;
+        }
+
+        #pdf-viewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false"> <!-- Disable right click -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Kitab Ghar Reader</a>
+        <div class="nav-links">
+            <a href="index.html">Back to Home</a>
+        </div>
+        <button id="theme-toggle" class="btn">🌙/☀️</button>
+    </nav>
+
+    <div class="reader-container" id="reader-container">
+        <!-- PDF embedded here -->
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookId = urlParams.get('id');
+        const container = document.getElementById('reader-container');
+
+        if (!token) {
+            window.location.href = 'index.html';
+        }
+
+        async function loadBook() {
+            // Check subscription first
+            try {
+                const subRes = await apiFetch('/subscription/status');
+                const subData = await subRes.json();
+
+                // Also check if admin? implementation calls api which checks sub
+                // But we want to fail fast on frontend to show message
+
+                // Let's just try to load the pdf stream. If 403, we know why.
+                const res = await fetch(`/api/books/read/${bookId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.status === 403) {
+                    container.innerHTML = `
+                        <div class="overlay">
+                            <h2>Subscription Required</h2>
+                            <p>You need an active subscription or a recent upload to read this book.</p>
+                            <br>
+                            <a href="subscription.html" class="btn btn-primary">Get Access</a>
+                        </div>
+                     `;
+                } else if (res.status === 404) {
+                    container.innerHTML = '<div class="overlay"><h2>Book not found</h2></div>';
+                } else if (res.ok) {
+                    // Blob strategy to hide URL
+                    const blob = await res.blob();
+                    const hiddenUrl = URL.createObjectURL(blob);
+
+                    // Embed with toolbar=0 to try and hide download options (browser dependent)
+                    // #toolbar=0&navpanes=0
+                    container.innerHTML = `
+                        <embed id="pdf-viewer" src="${hiddenUrl}#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" />
+                    `;
+                }
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = '<div class="overlay"><h2>Error loading book</h2></div>';
+            }
+        }
+
+        loadBook();
+    </script>
+</body>
+
+</html>

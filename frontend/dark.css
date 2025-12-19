@@ -1,0 +1,56 @@
+/* Dark Mode Variable Overrides */
+body.dark-mode {
+    --primary-color: #F1F5F9;
+    /* Slate 100 */
+    --primary-light: #CBD5E1;
+    --accent-color: #FCD34D;
+    /* Amber 300 */
+    --accent-hover: #FBBF24;
+
+    --bg-color: #0B1120;
+    /* Deep Slate almost black */
+    --bg-secondary: #1E293B;
+    /* Slate 800 */
+
+    --text-main: #E2E8F0;
+    --text-muted: #94A3B8;
+
+    --border-color: #334155;
+
+    --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --card-hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .navbar {
+    background-color: rgba(30, 41, 59, 0.85);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Adjust gradients/shadows for dark mode buttons needed? */
+body.dark-mode .btn-primary {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    /* Amber gradient for dark mode */
+    color: #0f172a;
+    /* Dark text on amber button */
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
+}
+
+body.dark-mode .btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+}
+
+body.dark-mode .book-btn {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+body.dark-mode .book-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}

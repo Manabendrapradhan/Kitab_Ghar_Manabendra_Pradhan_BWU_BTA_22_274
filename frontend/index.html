@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitab Ghar - Premium E-Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dark.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Kitab Ghar</a>
+
+        <input type="text" id="search-input" class="search-bar" placeholder="Find your next read...">
+
+        <div class="nav-links" id="nav-links">
+            <!-- Populated by script.js -->
+        </div>
+
+        <button id="theme-toggle" class="btn"
+            style="padding:0.5rem; font-size:1.2rem; background:transparent; box-shadow:none; color:var(--text-main);">◑</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Welcome to Kitab Ghar</h1>
+        <p>Discover a world of knowledge. Read verified e-books from top authors. Join our community of readers today.
+        </p>
+        <button onclick="document.getElementById('search-input').focus()" class="btn btn-primary">Browse
+            Library</button>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-bottom: 2rem; font-weight: 600;">Featured Collection</h2>
+        <div id="book-grid" class="book-grid">
+            <!-- Books loaded here -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const bookGrid = document.getElementById('book-grid');
+        const searchInput = document.getElementById('search-input');
+
+        async function loadBooks(query = '') {
+            try {
+                const res = await fetch(`/api/books?search=${query}`);
+                const books = await res.json();
+
+                bookGrid.innerHTML = books.map(book => `
+                    <div class="book-card">
+                        <img src="${book.coverImage}" alt="${book.title}" class="book-cover">
+                        <div class="book-info">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">by ${book.author}</p>
+                            <p style="color:#64748b; font-size:0.9rem; flex-grow:1; margin-bottom:1rem;">
+                                ${book.description || 'No description available.'}
+                            </p>
+                            <a href="read.html?id=${book.id}" class="book-btn">Read Now</a>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('Error loading books:', err);
+            }
+        }
+
+        searchInput.addEventListener('input', (e) => loadBooks(e.target.value));
+
+        loadBooks();
+    </script>
+</body>
+
+</html>

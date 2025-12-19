@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Kitab Ghar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dark.css"> <!-- Import dark mode too if user toggles locally -->
+</head>
+
+<body class="auth-body">
+    <div class="split-screen">
+        <div class="left-pane">
+            <div class="brand-content">
+                <h1>Kitab Ghar</h1>
+                <p>Your gateway to a world of verified knowledge.</p>
+                <div class="decor-circle"></div>
+            </div>
+        </div>
+        <div class="right-pane">
+            <div class="auth-card-clean">
+                <h2 id="form-title">Welcome Back</h2>
+                <p id="form-subtitle" style="color:var(--text-muted); margin-bottom:2rem;">Please enter your details to
+                    continue.</p>
+
+                <form id="auth-form" autocomplete="off">
+                    <div class="form-group floating">
+                        <input type="text" id="username" required placeholder=" " autocomplete="new-password">
+                        <label>Username</label>
+                    </div>
+                    <div class="form-group floating">
+                        <input type="password" id="password" required placeholder=" " autocomplete="new-password">
+                        <label>Password</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+
+                    <p style="margin-top:1.5rem; font-size:0.9rem; text-align:center;">
+                        <span id="switch-text">Don't have an account?</span>
+                        <a href="#" id="switch-btn" style="color:var(--primary-color); font-weight:600;">Sign Up</a>
+                    </p>
+
+                    <p style="margin-top:2rem; text-align:center;">
+                        <a href="index.html" style="color:var(--text-muted); font-size:0.85rem;">&larr; Back to Home</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const form = document.getElementById('auth-form');
+        const title = document.getElementById('form-title');
+        const subtitle = document.getElementById('form-subtitle');
+        const switchBtn = document.getElementById('switch-btn');
+        const switchText = document.getElementById('switch-text');
+        const submitBtn = form.querySelector('button');
+
+        // Disable autocomplete aggressively
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+
+        let isLogin = true;
+
+        switchBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            if (isLogin) {
+                title.innerText = 'Welcome Back';
+                subtitle.innerText = 'Please enter your details to continue.';
+                submitBtn.innerText = 'Log In';
+                switchText.innerText = "Don't have an account?";
+                switchBtn.innerText = 'Sign Up';
+            } else {
+                title.innerText = 'Create Account';
+                subtitle.innerText = 'Join our community of readers today.';
+                submitBtn.innerText = 'Sign Up';
+                switchText.innerText = "Already have an account?";
+                switchBtn.innerText = 'Log In';
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+
+            submitBtn.innerText = 'Processing...';
+            submitBtn.disabled = true;
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    if (isLogin) {
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = 'index.html';
+                    } else {
+                        alert(data.message); // "Registered successfully"
+                        // Switch to login view
+                        switchBtn.click();
+                    }
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = isLogin ? 'Log In' : 'Sign Up';
+            }
+        });
+    </script>
+</body>
+
+</html>

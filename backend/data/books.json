@@ -1,0 +1,56 @@
+[
+  {
+    "id": "book-1",
+    "title": "The Future of AI",
+    "author": "Dr. Sarah Conner",
+    "description": "An in-depth look at how Artificial Intelligence will shape our world in the next decade. From automation to creativity.",
+    "coverImage": "https://placehold.co/300x450/1a237e/FFF?text=AI+Future",
+    "filename": "sample1.pdf",
+    "addedAt": "2023-10-01T10:00:00Z"
+  },
+  {
+    "id": "book-2",
+    "title": "Modern Web Development",
+    "author": "John Doe",
+    "description": "Master the art of building scalable, responsive, and beautiful web applications using modern technologies.",
+    "coverImage": "https://placehold.co/300x450/004d40/FFF?text=Web+Dev",
+    "filename": "sample2.pdf",
+    "addedAt": "2023-10-02T12:00:00Z"
+  },
+  {
+    "id": "book-3",
+    "title": "Space Exploration 101",
+    "author": "Elon Tusk",
+    "description": "A journey to the stars. Understanding rockets, orbits, and the colonization of Mars.",
+    "coverImage": "https://placehold.co/300x450/3e2723/FFF?text=Space",
+    "filename": "sample3.pdf",
+    "addedAt": "2023-10-03T14:30:00Z"
+  },
+  {
+    "id": "book-4",
+    "title": "Culinary Masterclass",
+    "author": "Gordon Hamsey",
+    "description": "Learn to cook like a pro. 100 recipes that will elevate your home cooking to restaurant quality.",
+    "coverImage": "https://placehold.co/300x450/bf360c/FFF?text=Cook",
+    "filename": "sample4.pdf",
+    "addedAt": "2023-10-04T09:15:00Z"
+  },
+  {
+    "id": "book-5",
+    "title": "Mindfulness & Peace",
+    "author": "Zen Master",
+    "description": "Find your inner calm in a chaotic world. Techniques for meditation and stress reduction.",
+    "coverImage": "https://placehold.co/300x450/4a148c/FFF?text=Zen",
+    "filename": "sample5.pdf",
+    "addedAt": "2023-10-05T16:20:00Z"
+  },
+  {
+    "id": "d4eab199-20b8-4a80-bfd2-f7123fe73003",
+    "title": "Charitraheen",
+    "author": "Sarat Chandra Chattopadhyay",
+    "description": "Uploaded by user: Abhijit@2025",
+    "coverImage": "/uploads/books/1765472918408-36076911.jpg",
+    "filename": "1765472918171-184432683.pdf",
+    "addedAt": "2025-12-11T17:10:26.197Z"
+  }
+]

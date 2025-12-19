@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Book - Kitab Ghar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dark.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Kitab Ghar</a>
+        <div class="nav-links" id="nav-links"></div>
+    </nav>
+
+    <div class="container">
+        <div class="upload-container">
+            <h2 style="margin-bottom:1rem;">Publish Your Book</h2>
+            <p style="color:var(--text-muted); margin-bottom:2rem;">Share your knowledge with the world. Uploading
+                grants you 24h Premium Access.</p>
+
+            <form id="upload-form">
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" id="title" required placeholder="e.g. The Great Gatsby">
+                </div>
+                <div class="form-group">
+                    <label>Author Name</label>
+                    <input type="text" id="author" required placeholder="e.g. F. Scott Fitzgerald">
+                </div>
+                <div class="form-group">
+                    <label>Cover Image (Optional)</label>
+                    <input type="file" id="cover" accept="image/*">
+                    <small style="color:var(--text-muted);">Recommended size: 300x450px</small>
+                </div>
+                <div class="form-group">
+                    <label>PDF File</label>
+                    <input type="file" id="pdf" accept="application/pdf" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Upload &
+                    Verify</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        document.getElementById('upload-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('title', document.getElementById('title').value);
+            formData.append('author', document.getElementById('author').value);
+            formData.append('pdf', document.getElementById('pdf').files[0]);
+
+            const coverFile = document.getElementById('cover').files[0];
+            if (coverFile) {
+                formData.append('cover', coverFile);
+            }
+
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.innerText = 'Uploading...';
+
+            try {
+                const response = await fetch('/api/books/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert(data.message);
+                    window.location.href = 'index.html';
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Upload failed.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Upload & Verify';
+            }
+        });
+    </script>
+</body>
+
+</html>
